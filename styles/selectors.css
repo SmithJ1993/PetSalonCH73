@@ -1,0 +1,23 @@
+/* All the elements */
+* {
+    font-family: courier, monospace;
+}
+
+/* by HTML tag/element */
+h1 {
+    color:blueviolet
+}
+body {
+    background-color: antiquewhite;
+}
+
+/* by ID #title */
+#title {
+    color: red;
+    font-size: 50px;
+}
+/* by class .my-class */
+.my-class {
+    color: green;
+    font-size: 20px;
+}
