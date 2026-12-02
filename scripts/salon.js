@@ -21,3 +21,7 @@ function displaySalonInfo(){
     " Address: " + salon.Address.Street + ", " + salon.Address.City + ", " + salon.Address.State + " " + salon.Address.Zip;
 }
 displaySalonInfo();
+
+$("#changeModeBtn").click(function (){
+    $("body").toggleClass("dark-mode");
+});

@@ -1,3 +1,57 @@
-.the-class{
-    background-color: red;
+/*Color Variables** - Light Mode by Default */
+
+:root {
+    --surface-color: #ffffff;
+    --text-color: #121c30;
+    --accent-color: #40a9ff;
+    --background-color: #f4f4fb;
+}
+
+.dark-mode {
+    --surface-color: #23345a;
+    --text-color: #f4f4fb;
+    --accent-color: #05365b;
+    --background-color: #1a2744;
+}
+
+h1, h2, p {
+    color: var(--text-color);
+}
+
+.image-container {
+    width: 20%;
+}
+
+.image-container img {
+    width: 100%;
+    border-radius: 100%;
+}
+body {
+    background-color: var(--background-color);
+    transition: background-color 0.8s ease;
+}
+.center{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+section {
+    height: 100vh;
+    justify-content: space-evenly;
+}
+
+.description-container {
+    padding: 10px 30px;
+    background-color: var(--surface-color);
+}
+button, a {
+    background-color: var(--surface-color);
+    color: var(--accent-color);
+    border: solid 1px var(--accent-color);
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    text-decoration: none;
 }
