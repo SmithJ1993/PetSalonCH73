@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!---Bootstrap-->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    
+<section class ="m-5">
+    <h1>Local Storage</h1>
+    <h2>Saving Data, Retrieving Data, Deleting Data</h2>
+
+    <form class="container m-5">
+
+        <div class="input-group mb-3">
+            <label class="input-group-text">Username</label>
+            <input class="form-control" type="text" placeholder="fer123" id="username">
+        </div>
+
+        <div class="input-group mb-3">
+            <label class="input-group-text">First Name</label>
+            <input class="form-control" type="text" placeholder="John" id="firstName">
+        </div>
+
+
+        <div class="input-group mb-3">
+            <label class="input-group-text">Last Name</label>
+            <input class="form-control" type="text" placeholder="Smith" id="lastName">
+        </div>
+
+        <div class="input-group mb-3">
+            <label class="input-group-text">Age</label>
+            <input class="form-control" type="number" placeholder="25" id="age">
+        </div>
+
+        <div class="d-flex justify-content-end gap-3 border-top p-2">
+            <button class="btn btn-primary" type="button" id="saveBtn">Save Data</button>
+            <button class="btn btn-secondary" type="button" id="retrieveBtn">Retrieve Data</button>
+            <button class="btn btn-danger" type="button" id="deleteBtn">Delete Data</button>
+        </div>
+
+    </form>
+
+
+</section>
+
+
+    <!---Jquery link-->
+    <script src="https://code.jquery.com/jquery-4.1.0.js" integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4=" crossorigin="anonymous"></script>
+
+    <!---Your JS-->
+    <script src="./scripts/105-local-storage.js"></script>
+</body>
+</html>
