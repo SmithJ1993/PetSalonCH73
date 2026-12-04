@@ -56,3 +56,27 @@ $("#saveBtn").click(function(event) {
         alert("Data saved successfully");
     }
 });
+
+$("#deleteBtn").click(function(event) {
+    event.preventDefault();
+
+    let confirmDelete = confirm("Are you sure you want to delete the data?");
+    if (!confirmDelete) {
+        return; // Exit the function if the user cancels the deletion
+    }
+    localStorage.clear("personKey");
+    alert("Data deleted successfully");
+});
+
+$("#retrieveBtn").click(function(event) {
+    event.preventDefault();
+    let person = JSON.parse(localStorage.getItem("personKey"));
+    
+    let list = document.getElementById("personList");
+
+    list.innerHTML = 
+        `<li class="list-group-item">Username: ${person.username}</li>
+        <li class="list-group-item">First Name: ${person.firstName}</li>
+        <li class="list-group-item">Last Name: ${person.lastName}</li>
+        <li class="list-group-item">Age: ${person.age}</li>`;
+});

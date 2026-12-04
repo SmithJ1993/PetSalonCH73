@@ -2,15 +2,14 @@ function Service(name, description, price){
     this.name = name;
     this.description = description;
     this.price = price;
-    }
-// function to register services using jquery and the button id
+}
+    // function to register services using jquery and the button id
 $("#registerService").click(function(event) {
       // Prevent the browser from refreshing //
     event.preventDefault();
 
     // Get the values from the input fields
     let serviceName = $("#serviceName").val().trim();
-    console.log("serviceName:", serviceName);
     let serviceDescription = $("#serviceDescription").val().trim();
     let servicePrice = $("#servicePrice").val().trim();
 
@@ -32,20 +31,25 @@ $("#registerService").click(function(event) {
     } else {
     $("#servicePrice").css("border", "");
     }
-    if(
-        serviceName != "" &&
-        serviceDescription != "" &&
-        servicePrice != ""
+
+    if (
+    serviceName == "" ||
+    serviceDescription == "" ||
+    servicePrice == ""
     ){
-        let service = new Service(
-            serviceName,
-            serviceDescription,
-            servicePrice,
-        );
-        
+    alert("All fields are required");
+    } else {
     
-    console.log("CLEARING FORM");
-// clear the form
+    let service = new Service(
+    serviceName,
+    serviceDescription,
+    servicePrice
+    );
+    
+    // save to local storage
+    localStorage.setItem("serviceKey", JSON.stringify(service));
+
+    // clear the form
     $("#serviceName").val("");
     $("#serviceDescription").val("");
     $("#servicePrice").val("");
@@ -53,5 +57,7 @@ $("#registerService").click(function(event) {
     $("#serviceName").css("border", "");
     $("#serviceDescription").css("border", "");
     $("#servicePrice").css("border", "");
+    alert("Service registered successfully");
     }
 });
+
