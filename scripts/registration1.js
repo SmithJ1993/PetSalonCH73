@@ -70,7 +70,40 @@ function registerPet(){
     let gender = document.getElementById("petGender").value;
     let service = document.getElementById("petService").value;
 
+
+    if(name == ""){
+    document.getElementById("petName").style.border = "solid red 2px";
+    } else {
+    document.getElementById("petName").style.border = "";
+    }
+    if(age == ""){
+    document.getElementById("petAge").style.border = "solid red 2px";
+    } else {
+    document.getElementById("petAge").style.border = "";
+    }
+    if(breed == ""){
+    document.getElementById("petBreed").style.border = "solid red 2px";
+    } else {
+    document.getElementById("petBreed").style.border = "";
+    }
+    if(gender == ""){
+    document.getElementById("petGender").style.border = "solid red 2px";
+    } else {
+    document.getElementById("petGender").style.border = "";
+    }
+    if(service == ""){
+    document.getElementById("petService").style.border = "solid red 2px";
+    } else {
+    document.getElementById("petService").style.border = "";
+    }
+
+    if(name == "" || age == "" || breed == "" || gender == "" || service == ""){
+        alert("All fields are required.");
+        return;
+    }
+
     let newPet = new Pet(name, age, gender, service, breed);
 
     displayRow(newPet);
+    document.getElementById("registrationForm").reset();
 }
