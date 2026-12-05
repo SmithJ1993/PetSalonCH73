@@ -1,12 +1,12 @@
 :root {
     --surface-color: #ffffff;
     --text-color: #1a2744;
-    --accent-color: #66b3ff;
-    --background-color: #f4f4fb;
+    --accent-color: #4da6ff;
+    --background-color: #eef6f7;
 }
 
 .navbar{
-    background-color: var(--surface-color);
+    background-color: white;
     transition: all 0.5s ease;
 }
 
@@ -16,10 +16,25 @@
 }
 
 body{
-    background-color: var(--background-color);
+    background-color: white;
     color: var(--text-color);
     min-height: 100vh;
     transition: all 0.5s ease;
+}
+.card{
+    border: none;
+    transition: transform 0.3s ease;
+}
+.card img{
+    height: 250px;
+    object-fit: cover;
+}
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.display-4{
+    color: #1995ad;
 }
 
 body.dark-mode{

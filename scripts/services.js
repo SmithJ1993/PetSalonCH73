@@ -1,3 +1,10 @@
+// Part 1 remember to create service, then display service, then save to local storage, then clear the form and alert the user
+let services = [];
+let storedServices = localStorage.getItem("services");
+if (storedServices) {
+    services = JSON.parse(storedServices);
+}
+
 function Service(name, description, price){
     this.name = name;
     this.description = description;
@@ -45,9 +52,11 @@ $("#registerService").click(function(event) {
     serviceDescription,
     servicePrice
     );
+    services.push(service);
+    displayService(service);
     
     // save to local storage
-    localStorage.setItem("serviceKey", JSON.stringify(service));
+    localStorage.setItem("services", JSON.stringify(services));
 
     // clear the form
     $("#serviceName").val("");
@@ -61,3 +70,29 @@ $("#registerService").click(function(event) {
     }
 });
 
+// Part 2
+
+function displayService(service) {
+    let card = `
+    <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+            <h3 class="card-title fw-bold text-primary mb-0">${service.name}</h3>
+
+            <span class="badge bg-success fs-6">$${service.price}</span>
+            </div>
+
+            <p class="card-text text-muted mt-2 mb-0">${service.description}</p>
+        
+        </div>
+    </div>
+    `;
+    $("#servicesContainer").append(card);
+
+}
+
+for (let i = 0; i < services.length; i++) {
+        displayService(services[i]);
+}
